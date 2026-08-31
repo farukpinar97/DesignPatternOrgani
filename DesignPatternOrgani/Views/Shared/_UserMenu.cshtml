@@ -1,0 +1,65 @@
+@{
+    var signedIn = User.Identity?.IsAuthenticated == true;
+    var displayName = User.Identity?.Name ?? "";
+    var shortName = displayName.Contains('@') ? displayName[..displayName.IndexOf('@')] : displayName;
+}
+
+<div class="navbar_user me-2">
+    <div class="navbar_user_icon">
+        <ul class="list-unstyled d-flex align-items-center mb-0 user_action_list">
+
+            <li class="position-relative">
+                @if (signedIn)
+                {
+                    <a href="#accountMenu" data-bs-toggle="collapse" role="button"
+                       aria-expanded="false" aria-controls="accountMenu" title="@displayName">
+                        <i class="far fa-user"></i>
+                    </a>
+
+                    <div id="accountMenu" class="collapse_dropdown collapse">
+                        <div class="dropdown_content">
+                            <div class="profile_info clearfix">
+                                <div class="user_content">
+                                    <h4 class="user_name">@shortName</h4>
+                                    <span class="user_title">@(User.IsInRole("Admin") ? "Yönetici" : "Müşteri")</span>
+                                </div>
+                            </div>
+                            <ul class="settings_options ul_li_block clearfix">
+                                <li>
+                                    <a asp-area="" asp-controller="Cart" asp-action="Index">
+                                        <i class="fas fa-basket-shopping"></i> Sepetim
+                                    </a>
+                                </li>
+                                @if (User.IsInRole("Admin"))
+                                {
+                                    <li>
+                                        <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index">
+                                            <i class="fas fa-gauge-high"></i> Yönetim Paneli
+                                        </a>
+                                    </li>
+                                }
+                                <li>
+                                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post">
+                                        <button type="submit" class="logout_btn">
+                                            <i class="fas fa-right-from-bracket"></i> Çıkış Yap
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <a asp-area="" asp-controller="Account" asp-action="Login" title="Giriş yap">
+                        <i class="far fa-user"></i>
+                    </a>
+                }
+            </li>
+
+            <li>
+                <vc:cart-summary mode="badge"></vc:cart-summary>
+            </li>
+        </ul>
+    </div>
+</div>

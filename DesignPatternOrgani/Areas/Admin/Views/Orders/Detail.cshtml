@@ -1,0 +1,129 @@
+@model Order
+@{
+    ViewData["Title"] = Model.OrderNumber;
+    ViewData["Section"] = "Sipariş detayı";
+
+    string Label(OrderStatus s) => s switch
+    {
+        OrderStatus.Pending => "Onay Bekliyor",
+        OrderStatus.Confirmed => "Onaylandı",
+        OrderStatus.Shipped => "Kargoda",
+        OrderStatus.Delivered => "Teslim Edildi",
+        OrderStatus.Cancelled => "İptal",
+        _ => s.ToString()
+    };
+}
+
+<div class="row g-3">
+    <div class="col-xl-8">
+        <div class="card-plain">
+            <div class="card-plain__head">
+                <div>
+                    <div class="eyebrow">@Model.Items.Count kalem</div>
+                    <h2 class="card-plain__title">Sipariş İçeriği</h2>
+                </div>
+                <partial name="_StatusStamp" model="Model.Status" />
+            </div>
+
+            <table class="ledger">
+                <thead>
+                    <tr>
+                        <th>Ürün</th>
+                        <th class="align-end">Birim</th>
+                        <th class="align-end">Adet</th>
+                        <th class="align-end">Tutar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="cellstack__title">@item.ProductName</td>
+                            <td class="align-end num">@item.UnitPrice.ToString("N2") ₺</td>
+                            <td class="align-end num">@item.Quantity</td>
+                            <td class="align-end num">@item.LineTotal.ToString("N2") ₺</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="fieldset-block">
+                <div class="row justify-content-end">
+                    <div class="col-md-6">
+                        <table class="ledger">
+                            <tbody>
+                                <tr>
+                                    <td>Ara toplam</td>
+                                    <td class="align-end num">@Model.SubTotal.ToString("N2") ₺</td>
+                                </tr>
+                                @if (Model.DiscountAmount > 0)
+                                {
+                                    <tr>
+                                        <td>
+                                            İndirim
+                                            <span class="stamp stamp--leaf ms-1">@Model.CouponCode</span>
+                                        </td>
+                                        <td class="align-end num" style="color:var(--leaf)">
+                                            -@Model.DiscountAmount.ToString("N2") ₺
+                                        </td>
+                                    </tr>
+                                }
+                                <tr>
+                                    <td>Kargo</td>
+                                    <td class="align-end num">
+                                        @(Model.ShippingCost == 0 ? "Ücretsiz" : Model.ShippingCost.ToString("N2") + " ₺")
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="eyebrow">Genel toplam</td>
+                                    <td class="align-end figure" style="font-size:1.3rem">
+                                        @Model.GrandTotal.ToString("N2") ₺
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card-plain mb-3">
+            <div class="eyebrow mb-3">Müşteri</div>
+            <div class="cellstack mb-3">
+                <span class="whoami__dot" style="width:38px;height:38px;font-size:.9rem">
+                    @(Model.AppUser?.FullName?[..1].ToUpperInvariant() ?? "?")
+                </span>
+                <span>
+                    <span class="cellstack__title">@Model.AppUser?.FullName</span>
+                    <div class="cellstack__sub">@Model.AppUser?.Email</div>
+                </span>
+            </div>
+            <div class="eyebrow mb-2">Teslimat</div>
+            <p class="mb-1">@Model.PhoneNumber</p>
+            <p class="mb-0 cellstack__sub">@Model.ShippingAddress</p>
+        </div>
+
+        <div class="card-plain mb-3">
+            <div class="eyebrow mb-3">Durumu değiştir</div>
+            <form asp-action="ChangeStatus" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" name="id" value="@Model.Id" />
+                <select name="status" class="form-select mb-3">
+                    @foreach (var s in Enum.GetValues<OrderStatus>())
+                    {
+                        <option value="@s" selected="@(s == Model.Status)">@Label(s)</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-leaf w-100">Durumu güncelle</button>
+            </form>
+            <div class="field-hint mt-3">
+                Her değişiklik sistem kayıtlarına yazılır.<br />
+                Oluşturulma: @Model.CreatedDate.ToString("dd.MM.yyyy HH:mm")
+            </div>
+        </div>
+
+        <a asp-action="Index" class="btn btn-quiet w-100">Listeye dön</a>
+    </div>
+</div>

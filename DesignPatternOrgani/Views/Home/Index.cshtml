@@ -1,0 +1,643 @@
+@model DesignPatternOrgani.Models.HomeViewModel
+
+@{
+    ViewData["Title"] = "Ana Sayfa";
+    ViewData["UseHomeHeader"] = true;
+
+    var kampanyaBitis = DateTime.Now.AddDays(7).ToString("yyyy/M/d");
+}
+
+
+            <!-- banner section start -->
+            <section class="banner_section_main position-relative banner_2">
+                <div class="banner_section_item d-flex justify-content-center align-items-center sec_space_large"
+                    style="background-image: url(/assets/images/banner/banner2.png);">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-7 ms-3">
+                                <div class="banner_sub_title2 position-relative">
+                                    <h6 class="text-white text-uppercase position-absolute">%100 ORGANİK GIDA</h6>
+                                    <img class="sub_title_bg" src="~/assets/images/shapes/shape2.png"
+                                        alt="">
+                                </div>
+                                <div class="banner_title2">
+                                    <h1>Toprağından Sofrana <font class="text-effect">
+                                            <span>T</span><span>a</span><span>z</span><span>e</span>
+                                        </font>
+                                    </h1>
+                                </div>
+                                <div class="banner_desc py-3">
+                                    <p>Sertifikalı üreticilerden topladığımız ürünler, soğuk zincir kırılmadan aynı gün kapınızda.</p>
+                                </div>
+                                <div class="banner_btn">
+                                    <a asp-controller="Shop" asp-action="Index"><button type="button"
+                                            class="btn custom_btn rounded-pill px-5 py-3 text-white">Alışverişe Başla <i
+                                                class="fas fa-long-arrow-alt-right"></i></button></a>
+                                </div>
+                            </div>
+                            <div class="col-lg-5"></div>
+                        </div>
+                    </div>
+                </div>
+                <!-- header side thumb -->
+                <img class="banner2_right_thumb position-absolute" src="~/assets/images/shapes/shape5.png"
+                    alt="">
+            </section>
+            <!-- banner section end -->
+
+            <!-- service section start -->
+            <section class="service_setion2" data-aos="fade-up" data-aos-duration="2000">
+                <div class="service_content_wrap2">
+                    <div class="container">
+                        <div class="row services2_content d-flex justify-content-between">
+                            <div class="col-6 col-sm-4 col-lg-3">
+                                <div class="service_inner_content d-flex justify-content-center align-items-center"
+                                    data-aos="fade-up" data-aos-duration="500">
+                                    <div class="service_content_icon rounded-pill me-3">
+                                        <img src="~/assets/images/services/service1.png" alt="">
+                                    </div>
+                                    <h6 class="service_content_title">Organik Çiftlikten Ürünler</h6>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-lg-3">
+                                <div class="service_inner_content d-flex justify-content-center align-items-center"
+                                    data-aos="fade-up" data-aos-duration="1000">
+                                    <div class="service_content_icon rounded-pill me-3">
+                                        <img src="~/assets/images/services/service2.png" alt="">
+                                    </div>
+                                    <h6 class="service_content_title">Ücretsiz Teslimat</h6>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-lg-3">
+                                <div class="service_inner_content d-flex justify-content-center align-items-center"
+                                    data-aos="fade-up" data-aos-duration="1500">
+                                    <div class="service_content_icon rounded-pill me-3">
+                                        <img src="~/assets/images/services/service3.png" alt="">
+                                    </div>
+                                    <h6 class="service_content_title">Haftanın Kampanyaları</h6>
+                                </div>
+                            </div>
+                            <div class="col-6 col-sm-4 col-lg-3">
+                                <div class="service_inner_content d-flex justify-content-center align-items-center"
+                                    data-aos="fade-up" data-aos-duration="2000">
+                                    <div class="service_content_icon rounded-pill me-3">
+                                        <img src="~/assets/images/services/service4.png" alt="">
+                                    </div>
+                                    <h6 class="service_content_title">Tüm sebzelerde %20 indirim</h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- service section end -->
+
+            <!-- product section-2 start -->
+            <section class="product_section_2 sec_space_xms_60" data-aos="fade-up" data-aos-duration="2000">
+                <div class="product_section_2_wrap">
+                    <div class="container">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <div class="product_gallery" data-aos="fade-up" data-aos-duration="1000">
+                                    <img src="~/assets/images/sales/sale8.png" alt="">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="product_section_content" data-aos="fade-up" data-aos-duration="2000">
+                                    <div class="product_sec_sub_title d-flex align-items-center pb-2">
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                        <span class="ps-1">ÇİFTLİĞİMİZDEN TAZE</span>
+                                    </div>
+                                    <div class="product_section_title py-2">
+                                        <h2>Güvenilir Organik Gıda Mağazası</h2>
+                                    </div>
+                                    <div class="product_section_subtitle position-relative">
+                                        <p class="pb-0">Aracı yok, depoda bekleyen ürün yok. Siparişiniz verildiği gün hazırlanır ve yola çıkar. </p>
+                                    </div>
+                                    <div class="product_section_desc">
+                                        <p>Sertifikalı üreticilerden topladığımız ürünler, soğuk zincir kırılmadan aynı gün kapınızda.</p>
+                                    </div>
+                                    <div class="product_section_btn">
+                                        <a asp-controller="Shop" asp-action="Index"><button type="button"
+                                                class="btn custom_btn load_more_1 rounded-pill px-5 py-3 text-white">Tüm Ürünleri Gör
+                                                <i class="fas fa-long-arrow-alt-right"></i></button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- product section-2 end -->
+
+            <!-- trend section start -->
+            <section class="trend_section position-relative sec_top_space_70" data-aos="fade-up"
+                data-aos-duration="2000">
+                <div class="trend_section_wrap position-relative overflow-hidden sec_space_xlarge"
+                    style="background-image: url(/assets/images/trends/trend1.png)">
+                    <div class="container">
+                        <div class="trend_top_content">
+                            <div class="trend_sub_title d-flex align-items-center justify-content-center">
+                                <i class="far fa-circle"></i>
+                                <i class="far fa-circle"></i>
+                                <i class="far fa-circle"></i>
+                                <span class="text-uppercase px-3">ÇİFTLİĞİMİZDEN TAZE</span>
+                                <i class="far fa-circle"></i>
+                                <i class="far fa-circle"></i>
+                                <i class="far fa-circle"></i>
+                            </div>
+                            <div class="trend_top_title text-center pb-4">
+                                <h2>Öne Çıkanlar</h2>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center text-center">
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="trend_inner_content position-relative" data-aos="fade-right"
+                                    data-aos-duration="1500">
+                                    <div class="trend_thumb">
+                                        <img src="~/assets/images/trends/trend4.png" alt="">
+                                    </div>
+                                    <div class="trend_inner_text position-absolute">
+                                        <h4 class="text-white">İhtiyacınız Olan Her Sebze Burada</h4>
+                                        <a href="#!" class="text-white">ALIŞVERİŞE BAŞLA <i
+                                                class="fas fa-long-arrow-alt-right text-white"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="trend_inner_content position-relative" data-aos="fade-up"
+                                    data-aos-duration="1500">
+                                    <div class="trend_thumb">
+                                        <img src="~/assets/images/trends/trend5.png" alt="">
+                                    </div>
+                                    <div class="trend_inner_text position-absolute">
+                                        <h4 class="text-white">İhtiyacınız Olan Her Sebze Burada</h4>
+                                        <a href="#!" class="text-white">ALIŞVERİŞE BAŞLA <i
+                                                class="fas fa-long-arrow-alt-right text-white"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 col-lg-4">
+                                <div class="trend_inner_content position-relative" data-aos="fade-left"
+                                    data-aos-duration="1500">
+                                    <div class="trend_thumb">
+                                        <img src="~/assets/images/trends/trend6.png" alt="">
+                                    </div>
+                                    <div class="trend_inner_text position-absolute">
+                                        <h4 class="text-white">İhtiyacınız Olan Her Sebze Burada</h4>
+                                        <a href="#!" class="text-white">ALIŞVERİŞE BAŞLA <i
+                                                class="fas fa-long-arrow-alt-right text-white"></i></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- product section-3 start -->
+                <section class="product_section3" data-aos="fade-up" data-aos-duration="2000">
+                    <div class="product_section3_wrap inner_p_all_40 position-relative">
+                        <div class="container">
+                            <div
+                                class="product_sec_content_wrap position-relative overflow-hidden shadow inner_p_all_100 bg-white">
+                                <div class="team_top_content text-center">
+                                    <div class="offer_sub_title d-flex align-items-center justify-content-center pb-2">
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                        <span class="text-uppercase px-3">ÇİFTLİĞİMİZDEN TAZE</span>
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                    </div>
+                                    <div class="product_top_title text-center py-1">
+                                        <h2>Seçkin Organik Ürünler</h2>
+                                    </div>
+                                    <div class="d-flex justify-content-center align-items-center">
+                                        <ul class="product_tabnav_3 nav nav-pills mb-4 mt-3" id="pills-tab" role="tablist">
+                                            @for (var i = 0; i < Model.CategoryTabs.Count; i++)
+                                            {
+                                                var tab = Model.CategoryTabs[i];
+                                                var css = i == 0 ? "nav-link active first_btn"
+                                                        : i == Model.CategoryTabs.Count - 1 ? "nav-link last_btn"
+                                                        : "nav-link";
+                                                <li class="nav-item" role="presentation">
+                                                    <button class="@css text-uppercase" id="pills-@tab.Slug-tab"
+                                                            data-bs-toggle="pill" data-bs-target="#pills-@tab.Slug"
+                                                            type="button" role="tab" aria-controls="pills-@tab.Slug"
+                                                            aria-selected="@(i == 0 ? "true" : "false")">@tab.Name</button>
+                                                </li>
+                                            }
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="tab-content" id="pills-tabContent">
+                                    @for (var i = 0; i < Model.CategoryTabs.Count; i++)
+                                    {
+                                        var tab = Model.CategoryTabs[i];
+                                        <div class="tab-pane fade @(i == 0 ? "show active" : "")" id="pills-@tab.Slug"
+                                             role="tabpanel" aria-labelledby="pills-@tab.Slug-tab">
+                                            <div class="row g-4">
+                                                @foreach (var product in tab.Products)
+                                                {
+                                                    <partial name="_ProductCardHorizontal" model="product" />
+                                                }
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                                <div class="product_sec3_btn text-center mt-5">
+                                    <a href="#!"><button type="button"
+                                            class="btn custom_btn rounded-pill px-3 text-white">Keşfet <i
+                                                class="fas fa-long-arrow-alt-right"></i></button></a>
+                                </div>
+                                <img class="product3_left_thumb position-absolute"
+                                    src="~/assets/images/shapes/shape17.png" alt="">
+                                <img class="product3_right_thumb position-absolute"
+                                    src="~/assets/images/shapes/shape18.png" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- product section-3 end -->
+            </section>
+            <!-- trend section end -->
+
+
+            <!-- quality section start -->
+            <section class="quality_section2 position-relative sec_space_small" data-aos="fade-up"
+                data-aos-duration="2000">
+                <div class="quality_section_wrap2">
+                    <div class="container">
+                        <div class="quality_top_content text-center">
+                            <div class="quality_sub_title d-flex justify-content-center align-items-center pb-2">
+                                <i class="far fa-circle"></i>
+                                <i class="far fa-circle"></i>
+                                <i class="far fa-circle"></i>
+                                <span class="px-2">ÇİFTLİĞİMİZDEN TAZE</span>
+                                <i class="far fa-circle"></i>
+                                <i class="far fa-circle"></i>
+                                <i class="far fa-circle"></i>
+                            </div>
+                            <div class="quality_top_title2 pb-5">
+                                <h2>Taze Ürünler</h2>
+                            </div>
+                        </div>
+                        <div class="quality_inner_content2 position-relative">
+                            <div
+                                class="quality_content2_img1 position-absolute d-flex justify-content-center align-items-center text-end" data-aos="fade-left"
+                                data-aos-duration="1000">
+                                <div class="quality_text">
+                                    <div class="quality_title2">
+                                        <h4 class="text-uppercase">içindekiler</h4>
+                                    </div>
+                                    <div class="quality_desc2">
+                                        <p>Organik soya yağı, doğal aroma, C vitamini.</p>
+                                    </div>
+                                </div>
+                                <div class="quality_img2 d-flex justify-content-center align-items-center ms-4">
+                                    <img src="~/assets/images/category/cat6.png" alt="">
+                                </div>
+                            </div>
+                            <div
+                                class="quality_content2_img2 position-absolute d-flex justify-content-center align-items-center" data-aos="fade-left"
+                                data-aos-duration="1500">
+                                <div class="quality_img2 d-flex justify-content-center align-items-center me-4">
+                                    <img src="~/assets/images/category/cat9.png" alt="">
+                                </div>
+                                <div class="quality_text">
+                                    <div class="quality_title2">
+                                        <h4 class="text-uppercase">Önerilen Kullanım</h4>
+                                    </div>
+                                    <div class="quality_desc2">
+                                        <p>Organik soya yağı, doğal aroma, C vitamini.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="quality_middle_gallery2 img_moving_anim1 text-center">
+                                <img src="~/assets/images/category/cat13.png" alt="">
+                            </div>
+                            <div
+                                class="quality_content2_img3 position-absolute d-flex justify-content-center align-items-center" data-aos="fade-right"
+                                data-aos-duration="1000">
+                                <div class="quality_text text-end">
+                                    <div class="quality_title2 ">
+                                        <h4 class="text-uppercase">Uyarı</h4>
+                                    </div>
+                                    <div class="quality_desc2">
+                                        <p>Serin ve kuru yerde saklayınız, açtıktan sonra buzdolabında tutunuz.</p>
+                                    </div>
+                                </div>
+                                <div class="quality_img2 d-flex justify-content-center align-items-center ms-4">
+                                    <img src="~/assets/images/category/cat9.png" alt="">
+                                </div>
+                            </div>
+                            <div
+                                class="quality_content2_img4 position-absolute d-flex justify-content-center align-items-center" data-aos="fade-right"
+                                data-aos-duration="1500">
+                                <div class="quality_img2 d-flex justify-content-center align-items-center me-4">
+                                    <img src="~/assets/images/category/cat11.png" alt="">
+                                </div>
+                                <div class="quality_text">
+                                    <div class="quality_title2">
+                                        <h4 class="text-uppercase">Rahatlatıcı Etki</h4>
+                                    </div>
+                                    <div class="quality_desc2">
+                                        <p>Günde bir bardak tüketim önerilir, sabah aç karnına idealdir.
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- quality side img start -->
+                <img class="quality2_left_thumb position-absolute" src="~/assets/images/shapes/shape19.png"
+                    alt="">
+                <img class="quality2_righttop_thumb position-absolute" src="~/assets/images/shapes/shape7.png"
+                    alt="">
+                <img class="quality2_rightbottom_thumb position-absolute" src="~/assets/images/shapes/shape10.png"
+                    alt="">
+                <!-- quality side img end -->
+            </section>
+            <!-- quality section end -->
+
+            <!-- sale2 section start -->
+            <section class="sale2_section" data-aos="fade-up" data-aos-duration="2000">
+                <div class="sale2_section_wrap sec_space_xxlarge d-flex justify-content-center align-items-center"
+                    style="background-image: url(/assets/images/backgrounds/bg20.png)">
+                    <div class="container">
+                        <div class="row">
+                            <div class="col-lg-6"></div>
+                            <div class="col-lg-6">
+                                <div class="sale2_content_wrap ps-3">
+                                    <div class="sale2_sub_title pb-3 position-relative">
+                                        <img class="sub_title_bg" src="~/assets/images/shapes/shape2.png"
+                                            alt="">
+                                        <h6 class="text-white text-uppercase position-absolute">ORGANİK BESLEN, SAĞLIKLI YAŞA</h6>
+                                    </div>
+                                    <div class="sale2_title py-2">
+                                        <h2>Mevsim Meyvelerinde <font class="text-effect">
+                                            <span>İ</span><span>n</span><span>d</span><span>i</span><span>r</span><span>i</span><span>m</span>
+                                        </font>
+                                        </h2>
+                                    </div>
+                                    <div class="sale2_desc">
+                                        <p>Sertifikalı üreticilerden topladığımız ürünler, soğuk zincir kırılmadan aynı gün kapınızda.</p>
+                                    </div>
+                                    <div class="sale2_btn load_more_3">
+                                        <a asp-controller="Shop" asp-action="Index"><button type="button"
+                                                class="btn custom_btn rounded-pill px-5 py-3 text-white">Fırsatları Gör <i
+                                                    class="fas fa-long-arrow-alt-right"></i></button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- sale2 section end -->
+
+            <!-- product section start -->
+            <section class="product_section home2_product_sec" data-aos="fade-up" data-aos-duration="2000">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="product_sec_content">
+                                <div class="product_sec_sub_title d-flex align-items-center pb-2">
+                                    <i class="far fa-circle"></i>
+                                    <i class="far fa-circle"></i>
+                                    <i class="far fa-circle"></i>
+                                    <span class="ps-1">ÇİFTLİĞİMİZDEN TAZE</span>
+                                </div>
+                                <h2 class="product_sec_title pb-3">Seçkin Organik Ürünler</h2>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 text-center text-lg-end">
+                            <a href="#!"><button type="button"
+                                    class="btn custom_btn rounded-pill px-4 py-2  text-white">Keşfet <i
+                                        class="fas fa-long-arrow-alt-right"></i></button></a>
+                        </div>
+                    </div>
+
+                        <div class="row g-4">
+                            @foreach (var product in Model.FeaturedProducts)
+                            {
+                                <partial name="_ProductCardWide" model="product" />
+                            }
+                        </div>
+                </div>
+            </section>
+            <!-- product section end -->
+
+
+            <!-- sale2 section start -->
+            <section class="sale2_section" data-aos="fade-up" data-aos-duration="2000">
+                <div class="sale2_section_wrap sec_space_small d-flex justify-content-center align-items-center"
+                    style="background-image: url(/assets/images/banner/banner5.png)">
+                    <div class="container">
+                        <div class="row justify-content-center align-items-center">
+                            <div class="col-lg-6">
+                                <div class="sale_pro_thumb d-none d-lg-block">
+                                    <img src="~/assets/images/product/product19.png" alt="">
+                                </div>
+                            </div>
+                            <div class="col-lg-6">
+                                <div class="sale2_content_wrap ps-3">
+                                    <div class="product_sec_sub_title d-flex align-items-center pb-2">
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                        <i class="far fa-circle"></i>
+                                        <span class="px-2 text-uppercase">haftanın fırsatı</span>
+                                    </div>
+                                    <div class="sale2_title py-2">
+                                        <h2>Sepetin Tamamında <font class="text-effect"><span>F</span><span>ı</span><span>r</span><span>s</span><span>a</span><span>t</span></font></h2>
+                                        
+                                    </div>
+                                    <div class="sale2_desc">
+                                        <p>Sertifikalı üreticilerden topladığımız ürünler, soğuk zincir kırılmadan aynı gün kapınızda.</p>
+                                    </div>
+                                    <div class="countdown_box py-2">
+                                        <ul class="countdown_timer ul_li" data-countdown="@kampanyaBitis"></ul>
+                                    </div>
+                                    <div class="sale2_btn load_more_1">
+                                        <a href="#!"><button type="button"
+                                                class="btn custom_btn rounded-pill px-5 py-3  text-white">Keşfet
+                                                <i class="fas fa-long-arrow-alt-right"></i></button></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- sale2 section end -->
+
+            <!-- testimonial-3 section start  -->
+            <section class="testimonial3_sec sec_space_large sec_top_100" data-aos="fade-up" data-aos-duration="2000">
+                <div class="testimonial3_sec_wrap">
+                    <div class="container-sm">
+                        <div class="testimonial3_content position-relative">
+                            <div class="row">
+                                <div class="col-xs-12">
+                                    <div
+                                        class="testimonial3_slider_thmb d-flex justify-content-center align-items-center">
+                                        <div class="slide_item">
+                                            <img src="~/assets/images/testimonials/test-1.jpg" alt="">
+                                        </div>
+                                        <div class="slide_item">
+                                            <img src="~/assets/images/testimonials/test-2.jpg" alt="">
+                                        </div>
+                                        <div class="slide_item">
+                                            <img src="~/assets/images/testimonials/test-3.jpg" alt="">
+                                        </div>
+                                        <div class="slide_item">
+                                            <img src="~/assets/images/testimonials/test-1.jpg" alt="">
+                                        </div>
+                                        <div class="slide_item">
+                                            <img src="~/assets/images/testimonials/test-2.jpg" alt="">
+                                        </div>
+                                    </div>
+                                    <div class="testimonial3_slider_items col-lg-8 m-auto">
+                                        <div class="testimonial3_text">
+                                            <p class="testimonial_desc text-center">Siparişim ertesi sabah kapımdaydı, sebzeler pazardan yeni alınmış gibiydi.</p>
+                                            <div class="testimonial_author text-center">Elif Demir <font>· Kadıköy</font>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial3_text">
+                                            <p class="testimonial_desc text-center">Sepet sistemi çok pratik, haftalık alışverişi beş dakikada bitiriyorum.</p>
+                                            <div class="testimonial_author text-center">Mert Kaya <font>· Beşiktaş</font>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial3_text">
+                                            <p class="testimonial_desc text-center">Domateslerin kokusu bile farklı. Marketten alınanla kıyaslanmaz.</p>
+                                            <div class="testimonial_author text-center">Zeynep Şahin <font>· Bornova</font>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial3_text">
+                                            <p class="testimonial_desc text-center">İki kez sipariş verdim, ikisinde de kargo söylenen günde geldi.</p>
+                                            <div class="testimonial_author text-center">Can Aydın <font>· Çankaya</font>
+                                            </div>
+                                        </div>
+                                        <div class="testimonial3_text">
+                                            <p class="testimonial_desc text-center">Fiyatlar semt pazarıyla aynı ama ayağıma geliyor. Vazgeçemem.</p>
+                                            <div class="testimonial_author text-center">Ayşe Toprak <font>· Nilüfer</font>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- testimonial-3 section end  -->
+
+            <!-- instagram section start -->
+            <section class="instagram_section instagram_style_1 instagram_2 position-relative sec_space_xs_70"
+                data-aos="fade-up" data-aos-duration="1000">
+                <div class="container">
+                    <div class="product_sec_sub_title d-flex justify-content-center align-items-center pb-2">
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                        <span class="px-2 text-uppercase">çiftlikten taze</span>
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                        <i class="far fa-circle"></i>
+                    </div>
+                    <h2 class="instagram_title pb-5 text-center">Instagram'da Takip Et</h2>
+                    <ul class="zoom-gallery instagram_image_content ul_li slideshow4_slider"
+                        data-slick='{"dots": false}'>
+                        <li>
+                            <a class="popup_image" href="~/assets/images/instagram/instagram1.png">
+                                <img src="~/assets/images/instagram/instagram1.png" alt="">
+                                <i class="fab fa-instagram"></i>
+                                <span>@@_Instagram</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="popup_image" href="~/assets/images/instagram/instagram4.png">
+                                <img src="~/assets/images/instagram/instagram4.png" alt="">
+                                <i class="fab fa-instagram"></i>
+                                <span>@@_Instagram</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="popup_image" href="~/assets/images/instagram/instagram3.png">
+                                <img src="~/assets/images/instagram/instagram3.png" alt="">
+                                <i class="fab fa-instagram"></i>
+                                <span>@@_Instagram</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="popup_image" href="~/assets/images/instagram/instagram4.png">
+                                <img src="~/assets/images/instagram/instagram4.png" alt="">
+                                <i class="fab fa-instagram"></i>
+                                <span>@@_Instagram</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a class="popup_image" href="~/assets/images/instagram/instagram5.png">
+                                <img src="~/assets/images/instagram/instagram5.png" alt="">
+                                <i class="fab fa-instagram"></i>
+                                <span>@@_Instagram</span>
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </section>
+            <!-- instagram section end -->
+
+            <!-- brand section start -->
+            <section class="brand_section sec_bottom_space_50" data-aos="fade-up" data-aos-duration="2000">
+                <div class="container">
+                    <div class="brand_thumb text-center">
+                        <img src="~/assets/images/brands/brand1.png" alt="">
+                    </div>
+                </div>
+            </section>
+
+            <!-- brand section end -->
+
+@section Scripts {
+    <script>
+
+        $(function () {
+            var $items = $(".testimonial3_slider_items");
+            var $thumbs = $(".testimonial3_slider_thmb");
+
+            if (!$items.length || typeof $.fn.slick !== "function") return;
+            if ($items.hasClass("slick-initialized")) return;
+
+            try {
+                $items.slick({
+                    slidesToShow: 1,
+                    slidesToScroll: 1,
+                    arrows: false,
+                    dots: false,
+                    fade: true,
+                    autoplay: true,
+                    autoplaySpeed: 5000,
+                    asNavFor: ".testimonial3_slider_thmb"
+                });
+
+                if (!$thumbs.hasClass("slick-initialized")) {
+                    $thumbs.removeClass("d-flex").slick({
+                        slidesToShow: 5,
+                        slidesToScroll: 1,
+                        arrows: false,
+                        dots: false,
+                        centerMode: true,
+                        focusOnSelect: true,
+                        asNavFor: ".testimonial3_slider_items"
+                    });
+                }
+            } catch (e) {
+                console.error("Testimonial slider kurulamadı:", e);
+            }
+        });
+    </script>
+}

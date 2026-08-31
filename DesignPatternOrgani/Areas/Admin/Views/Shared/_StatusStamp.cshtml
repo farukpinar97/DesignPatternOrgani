@@ -1,0 +1,13 @@
+@model DesignPatternOrgani.Entities.Enums.OrderStatus
+@{
+    var (css, label, icon) = Model switch
+    {
+        OrderStatus.Pending   => ("stamp--squash", "Onay Bekliyor", "fa-hourglass-half"),
+        OrderStatus.Confirmed => ("stamp--ink", "Onaylandı", "fa-circle-check"),
+        OrderStatus.Shipped   => ("stamp--ink", "Kargoda", "fa-truck"),
+        OrderStatus.Delivered => ("stamp--leaf", "Teslim Edildi", "fa-box-open"),
+        OrderStatus.Cancelled => ("stamp--beet", "İptal", "fa-ban"),
+        _                     => ("stamp--muted", Model.ToString(), "fa-circle")
+    };
+}
+<span class="stamp @css"><i class="fas @icon"></i> @label</span>

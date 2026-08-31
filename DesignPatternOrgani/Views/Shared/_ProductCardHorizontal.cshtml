@@ -1,0 +1,41 @@
+@model DesignPatternOrgani.Models.ProductCardVm
+
+<div class="col-sm-6 col-lg-4">
+    <div class="product_ctg_content_3 d-flex justify-content-center align-items-center position-relative">
+        <div class="prdc_ctg_product_img d-flex justify-content-center align-items-center me-3">
+            <img src="~/assets/images/product/@Model.ImageUrl" alt="@Model.Name">
+        </div>
+        <div class="prdc_ctg_product_text">
+            <div class="prdc_ctg_product_rating my-1 rating_wrap d-flex">
+                <partial name="_RatingStars" model="Model.AverageRating" />
+                <span class="shop_review_text">( @Model.AverageRating.ToString("0.0") )</span>
+            </div>
+            <div class="prdc_ctg_product_title my-2">
+                <a asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id">
+                    <h5>@Model.Name</h5>
+                </a>
+            </div>
+            <div class="prdc_ctg_product_price mt-1 product_price">
+                <span class="sale_price pe-1">@Model.CurrentPrice.ToString("N2") ₺</span>
+                @if (Model.DiscountRate > 0)
+                {
+                    <del>@Model.Price.ToString("N2") ₺</del>
+                }
+            </div>
+            <ul class="product_action_btns ul_li_block d-flex">
+                <li>
+                    <a data-bs-toggle="tooltip" data-bs-placement="top" title="Ürünü İncele"
+                       asp-controller="Product" asp-action="Detail" asp-route-id="@Model.Id">
+                        <i class="fas fa-search"></i>
+                    </a>
+                </li>
+                <li>
+                    <a class="add_to_cart_btn" data-bs-placement="top" title="Sepete Ekle"
+                       href="#!" data-product-id="@Model.Id">
+                        <i class="fas fa-shopping-bag"></i>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,99 @@
+@model List<Category>
+@{
+    ViewData["Title"] = "Kategoriler";
+    ViewData["Section"] = "Mağaza";
+}
+
+<div class="card-plain">
+    <div class="card-plain__head">
+        <div>
+            <div class="eyebrow">@Model.Count kategori</div>
+            <h2 class="card-plain__title">Katalog düzeni</h2>
+        </div>
+        <a asp-action="Create" class="btn btn-sm btn-leaf"><i class="fas fa-plus me-1"></i> Kategori ekle</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="blank">
+            <i class="fas fa-layer-group"></i>
+            <p>Ürün ekleyebilmek için önce en az bir kategori gerekir.</p>
+            <a asp-action="Create" class="btn btn-sm btn-leaf">Kategori ekle</a>
+        </div>
+    }
+    else
+    {
+        <table class="ledger">
+            <thead>
+                <tr>
+                    <th>Kategori</th>
+                    <th class="align-end">Sıra</th>
+                    <th class="align-end">Ürün</th>
+                    <th>Durum</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    var count = c.Products.Count;
+                    <tr>
+                        <td>
+                            <div class="cellstack">
+                                <span class="crateframe">
+                                    @if (!string.IsNullOrEmpty(c.ImageUrl))
+                                    {
+                                        <img src="~/assets/images/category/@c.ImageUrl" alt="">
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-layer-group" style="color:#c3d2bd"></i>
+                                    }
+                                </span>
+                                <span>
+                                    <span class="cellstack__title">@c.Name</span>
+                                    <div class="cellstack__sub"><code>@c.Slug</code></div>
+                                </span>
+                            </div>
+                        </td>
+                        <td class="align-end num">@c.DisplayOrder</td>
+                        <td class="align-end">
+                            @if (count == 0)
+                            {
+                                <span class="stamp stamp--muted">Boş</span>
+                            }
+                            else
+                            {
+                                <span class="num">@count</span>
+                            }
+                        </td>
+                        <td>
+                            @if (c.IsActive)
+                            {
+                                <span class="stamp stamp--leaf">Yayında</span>
+                            }
+                            else
+                            {
+                                <span class="stamp stamp--muted">Gizli</span>
+                            }
+                        </td>
+                        <td class="align-end">
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a asp-area="" asp-controller="Shop" asp-action="Index" asp-route-categories="@c.Id"
+                                   class="btn btn-sm btn-quiet" title="Mağazada filtrele" target="_blank">
+                                    <i class="fas fa-arrow-up-right-from-square"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@c.Id" class="btn btn-sm btn-quiet">Düzenle</a>
+                                <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="m-0"
+                                      onsubmit="return confirm('@c.Name silinsin mi?');">
+                                    @Html.AntiForgeryToken()
+                                    <button class="btn btn-sm btn-danger-quiet">Sil</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

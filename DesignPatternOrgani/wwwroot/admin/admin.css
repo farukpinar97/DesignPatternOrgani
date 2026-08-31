@@ -1,0 +1,470 @@
+/* ==========================================================================
+   Organic Admin — tasarım sistemi
+   Konsept: hal/manav defteri. Koyu çam yeşili raf, kağıt yüzeyler,
+   ürün etiketi gibi damgalanmış rozetler, sayılar serif "yevmiye" tipiyle.
+   ========================================================================== */
+
+:root {
+   /* Yüzeyler */
+   --ink: #14342b;
+   --ink-2: #1c4436;
+   --ink-3: #0f2820;
+   --paper: #f1f5ef;
+   --card: #ffffff;
+
+   /* Aksanlar */
+   --leaf: #4f8a34;
+   --leaf-soft: #e7f0e1;
+   --squash: #b8801a;
+   --squash-soft: #f9efd9;
+   --beet: #9c3350;
+   --beet-soft: #f6e6ea;
+
+   /* Metin */
+   --text: #1e2a25;
+   --muted: #6c7d74;
+   --rule: #e0e7dd;
+
+   --radius: 10px;
+   --radius-sm: 6px;
+   --shadow: 0 1px 2px rgba(20, 52, 43, .06), 0 8px 24px -16px rgba(20, 52, 43, .28);
+}
+
+* { box-sizing: border-box; }
+
+body {
+   margin: 0;
+   background: var(--paper);
+   color: var(--text);
+   font-family: Roboto, system-ui, -apple-system, "Segoe UI", sans-serif;
+   font-size: 14px;
+   -webkit-font-smoothing: antialiased;
+}
+
+/* Etiket tipografisi: küçük, büyük harf, geniş harf aralığı */
+.eyebrow {
+   font-family: Montserrat, sans-serif;
+   font-size: .68rem;
+   font-weight: 700;
+   letter-spacing: .13em;
+   text-transform: uppercase;
+   color: var(--muted);
+}
+
+/* Sayılar defter/yevmiye hissi için serif */
+.figure {
+   font-family: Merriweather, Georgia, serif;
+   font-weight: 900;
+   font-size: 1.95rem;
+   line-height: 1;
+   letter-spacing: -.02em;
+   color: var(--ink);
+}
+
+.figure-sm { font-family: Merriweather, Georgia, serif; font-weight: 700; }
+
+/* ---------- Raf (sidebar) ---------- */
+
+.shelf {
+   position: fixed;
+   inset: 0 auto 0 0;
+   width: 252px;
+   background: var(--ink);
+   display: flex;
+   flex-direction: column;
+   padding: 26px 0 18px;
+   overflow-y: auto;
+}
+
+.shelf__brand {
+   display: block;
+   padding: 0 24px 26px;
+   color: #fff;
+   text-decoration: none;
+   font-family: Merriweather, Georgia, serif;
+   font-weight: 900;
+   font-size: 1.15rem;
+   letter-spacing: -.01em;
+}
+
+.shelf__brand small {
+   display: block;
+   font-family: Montserrat, sans-serif;
+   font-size: .6rem;
+   font-weight: 600;
+   letter-spacing: .18em;
+   text-transform: uppercase;
+   color: rgba(255, 255, 255, .42);
+   margin-top: 5px;
+}
+
+.shelf__section {
+   padding: 18px 24px 8px;
+   font-family: Montserrat, sans-serif;
+   font-size: .6rem;
+   font-weight: 700;
+   letter-spacing: .16em;
+   text-transform: uppercase;
+   color: rgba(255, 255, 255, .34);
+}
+
+.shelf__link {
+   display: flex;
+   align-items: center;
+   gap: 13px;
+   padding: 11px 24px;
+   color: rgba(255, 255, 255, .74);
+   text-decoration: none;
+   font-size: .9rem;
+   border-left: 3px solid transparent;
+   transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+
+.shelf__link i { width: 17px; text-align: center; font-size: .92rem; opacity: .8; }
+.shelf__link:hover { background: rgba(255, 255, 255, .05); color: #fff; }
+
+.shelf__link.is-active {
+   background: rgba(255, 255, 255, .07);
+   border-left-color: var(--leaf);
+   color: #fff;
+   font-weight: 500;
+}
+
+.shelf__link.is-active i { opacity: 1; color: #8fc46a; }
+
+.shelf__count {
+   margin-left: auto;
+   font-size: .68rem;
+   font-weight: 700;
+   background: rgba(255, 255, 255, .12);
+   padding: 2px 7px;
+   border-radius: 20px;
+}
+
+/* ---------- İçerik ---------- */
+
+.stage { margin-left: 252px; padding: 26px 32px 48px; }
+
+.stage__head {
+   display: flex;
+   justify-content: space-between;
+   align-items: flex-end;
+   gap: 20px;
+   flex-wrap: wrap;
+   padding-bottom: 20px;
+   margin-bottom: 24px;
+   border-bottom: 1px solid var(--rule);
+}
+
+.stage__title {
+   font-family: Merriweather, Georgia, serif;
+   font-weight: 900;
+   font-size: 1.55rem;
+   margin: 6px 0 0;
+   letter-spacing: -.02em;
+}
+
+.stage__actions { display: flex; align-items: center; gap: 10px; }
+
+.whoami {
+   font-size: .8rem;
+   color: var(--muted);
+   display: flex;
+   align-items: center;
+   gap: 8px;
+}
+
+.whoami__dot {
+   width: 26px; height: 26px; border-radius: 50%;
+   background: var(--leaf-soft); color: var(--leaf);
+   display: grid; place-items: center;
+   font-weight: 700; font-size: .72rem;
+}
+
+/* ---------- Kartlar ---------- */
+
+.card-plain {
+   background: var(--card);
+   border: 1px solid var(--rule);
+   border-radius: var(--radius);
+   box-shadow: var(--shadow);
+   padding: 20px;
+}
+
+.card-plain__head {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 12px;
+   margin-bottom: 16px;
+}
+
+.card-plain__title {
+   font-family: Merriweather, Georgia, serif;
+   font-weight: 700;
+   font-size: .98rem;
+   margin: 0;
+}
+
+/* Ölçüm kartı: üstte ince renk şeridi, etiket, sayı, alt açıklama */
+.gauge {
+   position: relative;
+   background: var(--card);
+   border: 1px solid var(--rule);
+   border-radius: var(--radius);
+   box-shadow: var(--shadow);
+   padding: 18px 18px 16px;
+   height: 100%;
+   overflow: hidden;
+}
+
+.gauge::before {
+   content: "";
+   position: absolute;
+   inset: 0 0 auto 0;
+   height: 3px;
+   background: var(--leaf);
+}
+
+.gauge--squash::before { background: var(--squash); }
+.gauge--beet::before { background: var(--beet); }
+.gauge--ink::before { background: var(--ink); }
+
+.gauge__note {
+   margin: 10px 0 0;
+   font-size: .78rem;
+   color: var(--muted);
+}
+
+.gauge__unit {
+   font-family: Montserrat, sans-serif;
+   font-size: .8rem;
+   font-weight: 600;
+   color: var(--muted);
+   margin-left: 3px;
+}
+
+/* ---------- İmza öğesi: stok sağlığı şeridi ---------- */
+
+.crate {
+   display: flex;
+   gap: 3px;
+   align-items: flex-end;
+   height: 54px;
+   margin: 4px 0 14px;
+}
+
+.crate__tick {
+   flex: 1 1 0;
+   min-width: 3px;
+   border-radius: 2px 2px 0 0;
+   background: var(--leaf);
+   opacity: .85;
+   transition: opacity .15s ease, transform .15s ease;
+   cursor: default;
+}
+
+.crate__tick:hover { opacity: 1; transform: scaleY(1.06); }
+.crate__tick--low { background: var(--squash); }
+.crate__tick--out { background: var(--beet); height: 6px !important; }
+
+.legend { display: flex; gap: 18px; flex-wrap: wrap; }
+.legend__item { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: var(--muted); }
+.legend__swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+/* ---------- Damga rozetler ---------- */
+
+.stamp {
+   display: inline-flex;
+   align-items: center;
+   gap: 5px;
+   font-family: Montserrat, sans-serif;
+   font-size: .64rem;
+   font-weight: 700;
+   letter-spacing: .09em;
+   text-transform: uppercase;
+   padding: 4px 9px;
+   border-radius: 3px;
+   border: 1px solid currentColor;
+   line-height: 1.4;
+}
+
+.stamp--leaf { color: var(--leaf); background: var(--leaf-soft); }
+.stamp--squash { color: var(--squash); background: var(--squash-soft); }
+.stamp--beet { color: var(--beet); background: var(--beet-soft); }
+.stamp--ink { color: var(--ink); background: #eef2ec; }
+.stamp--muted { color: var(--muted); background: #f2f5f1; }
+
+/* ---------- Tablolar ---------- */
+
+.ledger { width: 100%; border-collapse: collapse; }
+
+.ledger thead th {
+   font-family: Montserrat, sans-serif;
+   font-size: .64rem;
+   font-weight: 700;
+   letter-spacing: .12em;
+   text-transform: uppercase;
+   color: var(--muted);
+   text-align: left;
+   padding: 0 10px 10px;
+   border-bottom: 1px solid var(--rule);
+   white-space: nowrap;
+}
+
+.ledger tbody td {
+   padding: 13px 10px;
+   border-bottom: 1px solid var(--rule);
+   vertical-align: middle;
+}
+
+.ledger tbody tr:last-child td { border-bottom: 0; }
+.ledger tbody tr { transition: background .12s ease; }
+.ledger tbody tr:hover { background: #f8faf7; }
+.ledger .num { font-family: Merriweather, Georgia, serif; font-weight: 700; white-space: nowrap; }
+.ledger .align-end { text-align: right; }
+
+/* Ürün görseli için sandık çerçevesi */
+.crateframe {
+   width: 46px; height: 46px;
+   border: 1px solid var(--rule);
+   border-radius: var(--radius-sm);
+   background: #fafcf9;
+   display: grid; place-items: center;
+   overflow: hidden;
+   flex: none;
+}
+
+.crateframe img { max-width: 78%; max-height: 78%; object-fit: contain; }
+.crateframe--sm { width: 34px; height: 34px; }
+
+.cellstack { display: flex; align-items: center; gap: 12px; }
+.cellstack__title { font-weight: 500; }
+.cellstack__sub { font-size: .76rem; color: var(--muted); }
+
+/* ---------- Butonlar ---------- */
+
+.btn-leaf {
+   background: var(--leaf); color: #fff; border: 1px solid var(--leaf);
+   font-weight: 500;
+}
+
+.btn-leaf:hover { background: #43752c; border-color: #43752c; color: #fff; }
+
+.btn-quiet {
+   background: #fff; color: var(--text); border: 1px solid var(--rule);
+}
+
+.btn-quiet:hover { background: #f4f7f2; color: var(--text); border-color: #cfdac9; }
+.btn-danger-quiet { background: #fff; color: var(--beet); border: 1px solid var(--beet-soft); }
+.btn-danger-quiet:hover { background: var(--beet-soft); color: var(--beet); border-color: var(--beet); }
+
+/* Filtre sekmeleri */
+.pillbar { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.pill {
+   font-family: Montserrat, sans-serif;
+   font-size: .7rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+   padding: 7px 14px; border-radius: 20px;
+   border: 1px solid var(--rule); background: #fff; color: var(--muted);
+   text-decoration: none; transition: all .14s ease;
+}
+
+.pill:hover { border-color: #c6d4c0; color: var(--text); }
+.pill.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+/* ---------- Formlar ---------- */
+
+.fieldset-block { border-top: 1px solid var(--rule); padding-top: 20px; margin-top: 24px; }
+.fieldset-block:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+
+.form-label {
+   font-family: Montserrat, sans-serif;
+   font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+   color: var(--muted); margin-bottom: 6px;
+}
+
+.form-control, .form-select, textarea.form-control {
+   border: 1px solid var(--rule);
+   border-radius: var(--radius-sm);
+   padding: 9px 12px;
+   font-size: .9rem;
+   background: #fdfefd;
+   color: var(--text);
+}
+
+.form-control:focus, .form-select:focus {
+   border-color: var(--leaf);
+   box-shadow: 0 0 0 3px rgba(79, 138, 52, .13);
+   background: #fff;
+}
+
+.form-check-input:checked { background-color: var(--leaf); border-color: var(--leaf); }
+.field-hint { font-size: .76rem; color: var(--muted); margin-top: 5px; }
+.field-error { font-size: .78rem; color: var(--beet); margin-top: 5px; display: block; }
+
+/* ---------- Boş durum ---------- */
+
+.blank {
+   text-align: center;
+   padding: 42px 20px;
+   color: var(--muted);
+}
+
+.blank i { font-size: 1.7rem; color: #c3d2bd; margin-bottom: 12px; display: block; }
+.blank p { margin: 0 0 16px; font-size: .88rem; }
+
+/* ---------- Bildirim ---------- */
+
+.notice {
+   display: flex; align-items: center; gap: 11px;
+   padding: 13px 16px; border-radius: var(--radius);
+   border: 1px solid; font-size: .88rem; margin-bottom: 20px;
+}
+
+.notice--ok { background: var(--leaf-soft); border-color: #c5ddb8; color: #2f5c1e; }
+.notice--bad { background: var(--beet-soft); border-color: #e6c3cc; color: var(--beet); }
+
+/* ---------- Log konsolu ---------- */
+
+.console {
+   background: var(--ink-3);
+   color: #a9cf8e;
+   font-family: ui-monospace, "SF Mono", Consolas, monospace;
+   font-size: .73rem;
+   line-height: 1.75;
+   padding: 15px 16px;
+   border-radius: var(--radius-sm);
+   max-height: 340px;
+   overflow: auto;
+   white-space: pre-wrap;
+   word-break: break-word;
+}
+
+.console::-webkit-scrollbar { width: 8px; }
+.console::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .16); border-radius: 8px; }
+
+/* ---------- Erişilebilirlik & duyarlılık ---------- */
+
+a:focus-visible, button:focus-visible, .form-control:focus-visible, .pill:focus-visible {
+   outline: 2px solid var(--leaf);
+   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+   * { transition: none !important; animation: none !important; }
+}
+
+@media (max-width: 991px) {
+   .shelf {
+      position: static; width: 100%; height: auto;
+      flex-direction: row; flex-wrap: wrap; align-items: center;
+      padding: 14px 16px; gap: 4px;
+   }
+   .shelf__brand { padding: 0 16px 0 0; }
+   .shelf__brand small { display: none; }
+   .shelf__section { display: none; }
+   .shelf__link { padding: 8px 12px; border-left: 0; border-bottom: 2px solid transparent; }
+   .shelf__link.is-active { border-left: 0; border-bottom-color: var(--leaf); }
+   .stage { margin-left: 0; padding: 20px 16px 40px; }
+}

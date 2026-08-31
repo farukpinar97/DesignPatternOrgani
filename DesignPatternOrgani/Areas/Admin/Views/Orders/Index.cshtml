@@ -1,0 +1,80 @@
+@model List<OrderListItemVm>
+@{
+    ViewData["Title"] = "Siparişler";
+    ViewData["Section"] = "Satış";
+    var current = ViewBag.Status as OrderStatus?;
+
+    string Label(OrderStatus s) => s switch
+    {
+        OrderStatus.Pending => "Onay Bekliyor",
+        OrderStatus.Confirmed => "Onaylandı",
+        OrderStatus.Shipped => "Kargoda",
+        OrderStatus.Delivered => "Teslim Edildi",
+        OrderStatus.Cancelled => "İptal",
+        _ => s.ToString()
+    };
+}
+
+<div class="card-plain">
+    <div class="card-plain__head">
+        <div class="pillbar">
+            <a asp-action="Index" class="pill @(current == null ? "is-active" : "")">Tümü</a>
+            @foreach (var s in Enum.GetValues<OrderStatus>())
+            {
+                <a asp-action="Index" asp-route-status="@s" class="pill @(current == s ? "is-active" : "")">@Label(s)</a>
+            }
+        </div>
+        <span class="eyebrow">@Model.Count kayıt</span>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <div class="blank">
+            <i class="fas fa-receipt"></i>
+            @if (current == null)
+            {
+                <p>Henüz sipariş yok. Mağazadan bir sipariş oluşturduğunuzda burada listelenir.</p>
+            }
+            else
+            {
+                <p>“@Label(current.Value)” durumunda sipariş bulunmuyor.</p>
+                <a asp-action="Index" class="btn btn-sm btn-quiet">Tüm siparişleri göster</a>
+            }
+        </div>
+    }
+    else
+    {
+        <table class="ledger">
+            <thead>
+                <tr>
+                    <th>Sipariş</th>
+                    <th>Müşteri</th>
+                    <th>Tarih</th>
+                    <th class="align-end">Kalem</th>
+                    <th>Durum</th>
+                    <th class="align-end">Tutar</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td><code>@o.OrderNumber</code></td>
+                        <td class="cellstack__title">@o.CustomerName</td>
+                        <td>
+                            @o.OrderDate.ToString("dd.MM.yyyy")
+                            <div class="cellstack__sub">@o.OrderDate.ToString("HH:mm")</div>
+                        </td>
+                        <td class="align-end num">@o.ItemCount</td>
+                        <td><partial name="_StatusStamp" model="o.Status" /></td>
+                        <td class="align-end num">@o.GrandTotal.ToString("N2") ₺</td>
+                        <td class="align-end">
+                            <a asp-action="Detail" asp-route-id="@o.Id" class="btn btn-sm btn-quiet">Aç</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

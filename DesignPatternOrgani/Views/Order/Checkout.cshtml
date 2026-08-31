@@ -1,0 +1,78 @@
+@model DesignPatternOrgani.Models.CheckoutViewModel
+@{
+    ViewData["Title"] = "Siparişi Tamamla";
+}
+
+<section class="breadcrumb_sec_1 position-relative">
+    <div class="breadcrumb_wrap sec_space_mid_small" style="background-image: url(/assets/images/breadcrumb/breadcrumb1.png);">
+        <div class="breadcrumb_cont text-center">
+            <div class="breadcrumb_title"><h2 class="text-white">Siparişi Tamamla</h2></div>
+            <ul class="list-unstyled breadcrumb_item d-flex justify-content-center align-items-center text-white">
+                <li><a href="/"><i class="fas fa-home active"></i>Anasayfa</a></li>
+                <li><i class="fas fa-chevron-right"></i><a class="text-white" asp-controller="Cart" asp-action="Index">Sepetim</a></li>
+                <li><i class="fas fa-chevron-right"></i>Siparişi Tamamla</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="sec_space_large">
+    <div class="container">
+        <form asp-action="Checkout" method="post">
+            <div class="row g-5">
+                <div class="col-lg-7">
+                    <div class="bg-white shadow p-4 p-lg-5 rounded-4">
+                        <h3 class="mb-4">Teslimat Bilgileri</h3>
+
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                        <div class="form_item mb-3">
+                            <label asp-for="ShippingAddress" class="mb-2"></label>
+                            <textarea asp-for="ShippingAddress" rows="4" class="w-100 px-3 py-2 rounded-4"></textarea>
+                            <span asp-validation-for="ShippingAddress" class="text-danger small"></span>
+                        </div>
+
+                        <div class="form_item mb-3">
+                            <label asp-for="PhoneNumber" class="mb-2"></label>
+                            <input asp-for="PhoneNumber" class="rounded-pill w-100 px-3 py-2" placeholder="05xx xxx xx xx" />
+                            <span asp-validation-for="PhoneNumber" class="text-danger small"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="cart_pricing_table text-uppercase">
+                        <h3 class="table_title text-center">Sipariş Özeti</h3>
+                        <ul class="ul_li_block clearfix">
+                            @foreach (var line in Model.Cart.Lines)
+                            {
+                                <li>
+                                    <span>@line.ProductName × @line.Quantity</span>
+                                    <span>@line.LineTotal.ToString("N2") ₺</span>
+                                </li>
+                            }
+                            <li><span>Ara Toplam</span> <span>@Model.Cart.SubTotal.ToString("N2") ₺</span></li>
+                            @if (Model.Cart.DiscountAmount > 0)
+                            {
+                                <li class="text-success">
+                                    <span>@Model.Cart.DiscountStrategyName</span>
+                                    <span>-@Model.Cart.DiscountAmount.ToString("N2") ₺</span>
+                                </li>
+                            }
+                            <li>
+                                <span>@Model.Cart.ShippingStrategyName</span>
+                                <span>@(Model.Cart.ShippingCost == 0 ? "Ücretsiz" : Model.Cart.ShippingCost.ToString("N2") + " ₺")</span>
+                            </li>
+                            <li><span>Toplam</span> <span>@Model.Cart.GrandTotal.ToString("N2") ₺</span></li>
+                        </ul>
+                        <div class="btn_wrap pt-0 text-center">
+                            <button type="submit" class="btn text-uppercase text-white rounded-pill border-0">
+                                Siparişi Onayla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>

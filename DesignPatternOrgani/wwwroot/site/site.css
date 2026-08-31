@@ -1,0 +1,325 @@
+/* ==========================================================================
+   Organic — ön yüz düzeltmeleri
+   Tema dosyası style.css'e dokunmadan, sadece üzerine yazan küçük düzeltmeler.
+   ========================================================================== */
+
+/* --- Üst menü hizası ---------------------------------------------------- */
+
+/* Tema menü öğelerini inline varsayıyor; Razor'ın form/li karışımı hizayı
+   bozuyordu. Menüyü esnek kutuya çevirip her öğeyi dikeyde ortalıyoruz. */
+.navbar-nav {
+   display: flex;
+   align-items: center;
+   gap: 4px;
+}
+
+.navbar-nav > .nav-item {
+   display: flex;
+   align-items: center;
+}
+
+.navbar-nav > .nav-item > .nav-link {
+   display: inline-flex;
+   align-items: center;
+   line-height: 1.2;
+   padding-top: 0;
+   padding-bottom: 0;
+}
+
+/* --- Sağ üst eylem grubu ------------------------------------------------ */
+
+/* Tema, sepet ikonuna dolu yeşil daire veriyor; iki ikonu da aynı sade
+   biçime çekiyoruz ki yan yana dengeli dursunlar. */
+.user_action_list {
+   gap: 10px;
+   align-items: center;
+}
+
+.user_action_list > li {
+   display: flex;
+   align-items: center;
+   padding: 0 !important;
+}
+
+.user_action_list a,
+.user_action_list > li > a {
+   display: inline-flex !important;
+   align-items: center;
+   justify-content: center;
+   width: 40px;
+   height: 40px;
+   border-radius: 50%;
+   background: #f3f6f2;
+   color: #1f2a24;
+   border: 1px solid #e6ece4;
+   transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.user_action_list a:hover,
+.user_action_list > li > a:hover {
+   background: #6faa27;
+   border-color: #6faa27;
+   color: #fff;
+}
+
+.user_action_list i {
+   font-size: .95rem;
+   line-height: 1;
+   background: none !important;
+   color: inherit !important;
+   width: auto;
+   height: auto;
+   padding: 0;
+   border-radius: 0;
+}
+
+/* Sepet rozeti: ikonun sağ üst köşesine oturur, taşmaz */
+.user_action_list .cart_item_count {
+   position: absolute;
+   top: -5px;
+   right: -5px;
+   left: auto;
+   transform: none;
+   min-width: 18px;
+   height: 18px;
+   padding: 0 5px;
+   font-size: .62rem;
+   font-weight: 700;
+   line-height: 18px;
+   text-align: center;
+   border-radius: 20px;
+   background: #1f2a24 !important;
+   color: #fff;
+   border: 2px solid #fff;
+}
+
+.user_action_list .fa-shopping-bag {
+   position: relative;
+}
+
+/* --- Hesap açılır menüsü ------------------------------------------------ */
+
+.collapse_dropdown {
+   position: absolute;
+   top: calc(100% + 14px);
+   right: 0;
+   z-index: 60;
+   min-width: 218px;
+}
+
+.collapse_dropdown .dropdown_content {
+   background: #fff;
+   border: 1px solid #e6ece4;
+   border-radius: 12px;
+   box-shadow: 0 14px 36px -18px rgba(20, 52, 43, .45);
+   padding: 14px;
+}
+
+.collapse_dropdown .profile_info {
+   padding: 2px 10px 12px;
+   margin-bottom: 8px;
+   border-bottom: 1px solid #eef2ec;
+}
+
+.collapse_dropdown .user_name {
+   font-size: .95rem;
+   margin: 0 0 2px;
+   line-height: 1.3;
+}
+
+.collapse_dropdown .user_title {
+   font-size: .68rem;
+   letter-spacing: .1em;
+   text-transform: uppercase;
+   color: #6faa27;
+   font-weight: 700;
+}
+
+.collapse_dropdown .settings_options { margin: 0; padding: 0; }
+.collapse_dropdown .settings_options li { list-style: none; }
+.collapse_dropdown .settings_options li + li { margin-top: 2px; }
+.collapse_dropdown .settings_options form { margin: 0; padding: 0; }
+
+/* Bağlantılar ve çıkış butonu birebir aynı kutu ölçülerini paylaşır,
+   aksi halde form içindeki buton satırdan kayıyor. */
+.collapse_dropdown .settings_options a,
+.collapse_dropdown .logout_btn {
+   display: flex;
+   align-items: center;
+   gap: 10px;
+   width: 100%;
+   margin: 0;
+   padding: 9px 10px;
+   border: 0;
+   border-radius: 8px;
+   background: transparent;
+   color: #1f2a24;
+   font-size: .88rem;
+   font-weight: 500;
+   line-height: 1.2;
+   text-align: left;
+   text-decoration: none;
+   transition: background-color .16s ease, color .16s ease;
+}
+
+.collapse_dropdown .settings_options a i,
+.collapse_dropdown .logout_btn i {
+   flex: none;
+   width: 18px;
+   font-size: .9rem;
+   text-align: center;
+   opacity: .75;
+}
+
+.collapse_dropdown .settings_options a:hover {
+   background: #f2f7f3;
+   color: #6faa27;
+}
+
+.collapse_dropdown .logout_btn { color: #b0322c; }
+.collapse_dropdown .logout_btn:hover { background: #fdeceb; color: #b0322c; }
+
+/* --- Sepet paneli (offcanvas) ------------------------------------------- */
+
+.cart_panel { width: 380px; max-width: 92vw; }
+
+.cart_panel__head {
+   border-bottom: 1px solid #eef2ec;
+   padding: 18px 22px;
+}
+
+.cart_panel__count {
+   display: inline-block;
+   min-width: 22px;
+   padding: 1px 7px;
+   margin-left: 6px;
+   font-size: .72rem;
+   font-weight: 700;
+   color: #fff;
+   background: #6faa27;
+   border-radius: 20px;
+   vertical-align: middle;
+}
+
+.cart_panel__body { display: flex; flex-direction: column; padding: 0; }
+.cart_panel__list { flex: 1 1 auto; overflow-y: auto; padding: 8px 22px; }
+
+.cart_panel__row {
+   display: flex;
+   align-items: center;
+   gap: 12px;
+   padding: 14px 0;
+   border-bottom: 1px solid #f1f4ef;
+}
+
+.cart_panel__row:last-child { border-bottom: 0; }
+
+.cart_panel__thumb {
+   flex: none;
+   width: 58px; height: 58px;
+   display: grid; place-items: center;
+   background: #f7faf6;
+   border: 1px solid #eef2ec;
+   border-radius: 10px;
+   overflow: hidden;
+}
+
+.cart_panel__thumb img { max-width: 78%; max-height: 78%; object-fit: contain; }
+
+.cart_panel__info { flex: 1 1 auto; min-width: 0; }
+
+.cart_panel__name {
+   display: block;
+   font-size: .9rem;
+   font-weight: 600;
+   color: #1f2a24;
+   text-decoration: none;
+   line-height: 1.35;
+}
+
+.cart_panel__name:hover { color: #6faa27; }
+.cart_panel__meta { font-size: .78rem; color: #7b8a81; margin-top: 3px; }
+
+.cart_panel__side { flex: none; text-align: right; }
+.cart_panel__total { display: block; font-size: .88rem; font-weight: 700; color: #1f2a24; }
+
+.cart_panel__remove {
+   margin-top: 4px;
+   border: 0;
+   background: transparent;
+   color: #b8c3bc;
+   font-size: .78rem;
+   padding: 2px 4px;
+   border-radius: 5px;
+   transition: color .16s ease, background-color .16s ease;
+}
+
+.cart_panel__remove:hover { color: #b0322c; background: #fdeceb; }
+
+.cart_panel__foot {
+   flex: none;
+   border-top: 1px solid #eef2ec;
+   padding: 18px 22px 22px;
+   background: #fbfdfa;
+}
+
+.cart_panel__sums { margin: 0 0 14px; }
+.cart_panel__sums > div { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.cart_panel__sums dt { font-weight: 400; color: #6b7a72; font-size: .85rem; }
+.cart_panel__sums dd { margin: 0; font-weight: 600; font-size: .88rem; }
+.cart_panel__sums .is-discount dt, .cart_panel__sums .is-discount dd { color: #6faa27; }
+
+.cart_panel__sums .is-total {
+   margin-top: 6px; padding-top: 10px;
+   border-top: 1px solid #e6ece4;
+}
+
+.cart_panel__sums .is-total dt { font-weight: 700; color: #1f2a24; font-size: .92rem; }
+.cart_panel__sums .is-total dd { font-size: 1.05rem; font-weight: 700; }
+
+.cart_panel__hint {
+   font-size: .78rem;
+   color: #8a7a3f;
+   background: #fdf6e3;
+   border-radius: 8px;
+   padding: 8px 11px;
+   margin-bottom: 12px;
+}
+
+.cart_panel__clear {
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   width: 100%;
+   padding: 9px;
+   border: 1px solid #eddfe1;
+   border-radius: 30px;
+   background: #fff;
+   color: #b0322c;
+   font-size: .84rem;
+   transition: background-color .16s ease, border-color .16s ease;
+}
+
+.cart_panel__clear:hover { background: #fdeceb; border-color: #b0322c; }
+
+.cart_panel__empty { text-align: center; padding: 56px 22px; color: #7b8a81; }
+.cart_panel__empty i { font-size: 2rem; color: #cfdcc8; display: block; margin-bottom: 14px; }
+.cart_panel__empty p { margin-bottom: 18px; font-size: .9rem; }
+
+/* --- Erişilebilirlik ---------------------------------------------------- */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+   outline: 2px solid #6faa27;
+   outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+   * {
+      transition-duration: .01ms !important;
+      animation-duration: .01ms !important;
+   }
+}

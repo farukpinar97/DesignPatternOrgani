@@ -1,0 +1,91 @@
+@model DesignPatternOrgani.Models.CartViewModel
+
+<div class="offcanvas offcanvas-end cart_panel" tabindex="-1" id="offcanvasRight" aria-labelledby="cartPanelTitle">
+    <div class="offcanvas-header cart_panel__head">
+        <h5 class="mb-0" id="cartPanelTitle">
+            Sepetim
+            <span class="cart_panel__count">@Model.TotalQuantity</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Kapat"></button>
+    </div>
+
+    <div class="offcanvas-body cart_panel__body">
+        @if (Model.IsEmpty)
+        {
+            <div class="cart_panel__empty">
+                <i class="fas fa-basket-shopping"></i>
+                <p>Sepetiniz henüz boş.</p>
+                <a asp-area="" asp-controller="Shop" asp-action="Index"
+                   class="btn custom_btn rounded-pill text-white px-4 py-2" data-bs-dismiss="offcanvas">
+                    Ürünlere göz at
+                </a>
+            </div>
+        }
+        else
+        {
+            <div class="cart_panel__list">
+                @foreach (var line in Model.Lines)
+                {
+                    <div class="cart_panel__row">
+                        <a class="cart_panel__thumb" asp-area="" asp-controller="Product" asp-action="Detail" asp-route-id="@line.ProductId">
+                            <img src="~/assets/images/product/@line.ImageUrl" alt="@line.ProductName">
+                        </a>
+                        <div class="cart_panel__info">
+                            <a class="cart_panel__name" asp-area="" asp-controller="Product" asp-action="Detail" asp-route-id="@line.ProductId">
+                                @line.ProductName
+                            </a>
+                            <div class="cart_panel__meta">
+                                @line.Quantity × @line.UnitPrice.ToString("N2") ₺
+                            </div>
+                        </div>
+                        <div class="cart_panel__side">
+                            <span class="cart_panel__total">@line.LineTotal.ToString("N2") ₺</span>
+                            <button type="button" class="cart_panel__remove cart_remove_btn"
+                                    data-item-id="@line.CartItemId" title="Ürünü çıkar" aria-label="@line.ProductName ürününü çıkar">
+                                <i class="fas fa-xmark"></i>
+                            </button>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="cart_panel__foot">
+                <dl class="cart_panel__sums">
+                    <div>
+                        <dt>Ara toplam</dt>
+                        <dd>@Model.SubTotal.ToString("N2") ₺</dd>
+                    </div>
+                    @if (Model.DiscountAmount > 0)
+                    {
+                        <div class="is-discount">
+                            <dt>@Model.DiscountStrategyName</dt>
+                            <dd>-@Model.DiscountAmount.ToString("N2") ₺</dd>
+                        </div>
+                    }
+                    <div>
+                        <dt>@Model.ShippingStrategyName</dt>
+                        <dd>@(Model.ShippingCost == 0 ? "Ücretsiz" : Model.ShippingCost.ToString("N2") + " ₺")</dd>
+                    </div>
+                    <div class="is-total">
+                        <dt>Toplam</dt>
+                        <dd>@Model.GrandTotal.ToString("N2") ₺</dd>
+                    </div>
+                </dl>
+
+                @if (Model.AmountToFreeShipping > 0)
+                {
+                    <p class="cart_panel__hint">
+                        @Model.AmountToFreeShipping.ToString("N2") ₺ daha ekleyin, kargo ücretsiz olsun.
+                    </p>
+                }
+
+                <a asp-area="" asp-controller="Cart" asp-action="Index"
+                   class="btn custom_btn rounded-pill text-white w-100 py-2 mb-2">Sepete git</a>
+
+                <button type="button" class="cart_panel__clear cart_clear_btn">
+                    <i class="fas fa-trash-can"></i> Sepeti temizle
+                </button>
+            </div>
+        }
+    </div>
+</div>

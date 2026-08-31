@@ -1,0 +1,253 @@
+@model DashboardVm
+@{
+    ViewData["Title"] = "Genel Bakış";
+    ViewData["Section"] = "Mağaza";
+
+    var maxStock = Model.StockHealth.Count > 0 ? Math.Max(Model.StockHealth.Max(s => s.Stock), 1) : 1;
+}
+
+<div class="row g-3 mb-3">
+    <div class="col-6 col-xl-3">
+        <div class="gauge gauge--ink">
+            <div class="eyebrow">Ciro</div>
+            <div class="figure mt-2">@Model.TotalRevenue.ToString("N0")<span class="gauge__unit">₺</span></div>
+            <p class="gauge__note">Ortalama sepet @Model.AverageOrderValue.ToString("N0") ₺</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-xl-3">
+        <div class="gauge">
+            <div class="eyebrow">Sipariş</div>
+            <div class="figure mt-2">@Model.OrderCount</div>
+            <p class="gauge__note">
+                @if (Model.PendingOrderCount > 0)
+                {
+                    <span class="stamp stamp--squash">@Model.PendingOrderCount onay bekliyor</span>
+                }
+                else
+                {
+                    <text>Bekleyen sipariş yok</text>
+                }
+            </p>
+        </div>
+    </div>
+
+    <div class="col-6 col-xl-3">
+        <div class="gauge">
+            <div class="eyebrow">Katalog</div>
+            <div class="figure mt-2">@Model.ProductCount</div>
+            <p class="gauge__note">@Model.CategoryCount kategoride yayında</p>
+        </div>
+    </div>
+
+    <div class="col-6 col-xl-3">
+        <div class="gauge @(Model.OutOfStockCount > 0 ? "gauge--beet" : "gauge--squash")">
+            <div class="eyebrow">Stok Uyarısı</div>
+            <div class="figure mt-2">@(Model.OutOfStockCount + Model.LowStockCount)</div>
+            <p class="gauge__note">@Model.OutOfStockCount tükendi · @Model.LowStockCount azaldı</p>
+        </div>
+    </div>
+</div>
+
+<div class="card-plain mb-3">
+    <div class="card-plain__head">
+        <div>
+            <div class="eyebrow">Envanter</div>
+            <h2 class="card-plain__title">Stok Sağlığı</h2>
+        </div>
+        <a asp-controller="Products" asp-action="Index" class="btn btn-sm btn-quiet">Ürünlere git</a>
+    </div>
+
+    @if (Model.StockHealth.Count == 0)
+    {
+        <div class="blank">
+            <i class="fas fa-box-open"></i>
+            <p>Henüz yayında ürün yok.</p>
+        </div>
+    }
+    else
+    {
+        <div class="crate">
+            @foreach (var tick in Model.StockHealth)
+            {
+                var height = Math.Max(8, (int)(tick.Stock / (double)maxStock * 54));
+                var cls = tick.Level switch
+                {
+                    StockLevel.Out => "crate__tick crate__tick--out",
+                    StockLevel.Low => "crate__tick crate__tick--low",
+                    _ => "crate__tick"
+                };
+                <span class="@cls" style="height:@(height)px" title="@tick.Name — @tick.Stock adet"></span>
+            }
+        </div>
+
+        <div class="legend">
+            <span class="legend__item"><span class="legend__swatch" style="background:var(--beet)"></span> Tükendi (0)</span>
+            <span class="legend__item"><span class="legend__swatch" style="background:var(--squash)"></span> Kritik (1–5)</span>
+            <span class="legend__item"><span class="legend__swatch" style="background:var(--leaf)"></span> Yeterli (6+)</span>
+            <span class="legend__item ms-auto">Her çubuk bir ürün · imleci üzerine getirin</span>
+        </div>
+    }
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-xl-7">
+        <div class="card-plain h-100">
+            <div class="card-plain__head">
+                <div>
+                    <div class="eyebrow">Satış</div>
+                    <h2 class="card-plain__title">Son Siparişler</h2>
+                </div>
+                <a asp-controller="Orders" asp-action="Index" class="btn btn-sm btn-quiet">Tümü</a>
+            </div>
+
+            @if (Model.RecentOrders.Count == 0)
+            {
+                <div class="blank">
+                    <i class="fas fa-receipt"></i>
+                    <p>Henüz sipariş gelmedi. Mağazadan test siparişi oluşturabilirsiniz.</p>
+                    <a asp-area="" asp-controller="Shop" asp-action="Index" class="btn btn-sm btn-leaf">Mağazayı aç</a>
+                </div>
+            }
+            else
+            {
+                <table class="ledger">
+                    <thead>
+                        <tr><th>Sipariş</th><th>Müşteri</th><th>Durum</th><th class="align-end">Tutar</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var o in Model.RecentOrders)
+                        {
+                            <tr>
+                                <td>
+                                    <a asp-controller="Orders" asp-action="Detail" asp-route-id="@o.Id"
+                                       class="text-decoration-none fw-medium">@o.OrderNumber</a>
+                                    <div class="cellstack__sub">@o.OrderDate.ToString("dd.MM.yyyy HH:mm") · @o.ItemCount kalem</div>
+                                </td>
+                                <td>@o.CustomerName</td>
+                                <td><partial name="_StatusStamp" model="o.Status" /></td>
+                                <td class="align-end num">@o.GrandTotal.ToString("N2") ₺</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="col-xl-5">
+        <div class="card-plain h-100">
+            <div class="card-plain__head">
+                <div>
+                    <div class="eyebrow">Envanter</div>
+                    <h2 class="card-plain__title">Stoğu Azalanlar</h2>
+                </div>
+            </div>
+
+            @if (Model.LowStockItems.Count == 0)
+            {
+                <div class="blank">
+                    <i class="fas fa-circle-check"></i>
+                    <p>Tüm ürünlerde yeterli stok var.</p>
+                </div>
+            }
+            else
+            {
+                <table class="ledger">
+                    <tbody>
+                        @foreach (var item in Model.LowStockItems)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="cellstack">
+                                        <span class="crateframe crateframe--sm">
+                                            <img src="~/assets/images/product/@item.ImageUrl" alt="">
+                                        </span>
+                                        <span>
+                                            <span class="cellstack__title">@item.Name</span>
+                                            <div class="cellstack__sub">@item.CategoryName</div>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td class="align-end">
+                                    @if (item.Stock == 0)
+                                    {
+                                        <span class="stamp stamp--beet">Tükendi</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="stamp stamp--squash">@item.Stock adet</span>
+                                    }
+                                </td>
+                                <td class="align-end">
+                                    <a asp-controller="Products" asp-action="Edit" asp-route-id="@item.Id"
+                                       class="btn btn-sm btn-quiet">Düzenle</a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-xl-5">
+        <div class="card-plain h-100">
+            <div class="card-plain__head">
+                <div>
+                    <div class="eyebrow">Satış</div>
+                    <h2 class="card-plain__title">Çok Satanlar</h2>
+                </div>
+            </div>
+
+            @if (Model.TopProducts.Count == 0)
+            {
+                <div class="blank">
+                    <i class="fas fa-chart-simple"></i>
+                    <p>Satış verisi biriktikçe burada sıralanacak.</p>
+                </div>
+            }
+            else
+            {
+                <table class="ledger">
+                    <thead>
+                        <tr><th>Ürün</th><th class="align-end">Adet</th><th class="align-end">Ciro</th></tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var t in Model.TopProducts)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="cellstack">
+                                        <span class="crateframe crateframe--sm">
+                                            <img src="~/assets/images/product/@t.ImageUrl" alt="">
+                                        </span>
+                                        <span class="cellstack__title">@t.Name</span>
+                                    </div>
+                                </td>
+                                <td class="align-end num">@t.SoldQuantity</td>
+                                <td class="align-end num">@t.Revenue.ToString("N0") ₺</td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            }
+        </div>
+    </div>
+
+    <div class="col-xl-7">
+        <div class="card-plain h-100">
+            <div class="card-plain__head">
+                <div>
+                    <div class="eyebrow">Singleton · AppLogger</div>
+                    <h2 class="card-plain__title">Son Sistem Kayıtları</h2>
+                </div>
+                <a asp-controller="Logs" asp-action="Index" class="btn btn-sm btn-quiet">Tümü</a>
+            </div>
+
+            <div class="console">@string.Join("\n", Model.RecentLogs)</div>
+        </div>
+    </div>
+</div>

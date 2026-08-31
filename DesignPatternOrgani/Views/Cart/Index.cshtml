@@ -1,0 +1,195 @@
+@model DesignPatternOrgani.Models.CartViewModel
+
+@{
+    ViewData["Title"] = "Sepetim";
+}
+
+
+
+            <!-- Breadcrumb section start -->
+            <section class="breadcrumb_sec_1 position-relative">
+                <div class="breadcrumb_wrap sec_space_mid_small"
+                    style="background-image: url(/assets/images/breadcrumb/breadcrumb1.png);">
+                    <div class="breadcrumb_cont text-center">
+                        <div class="breadcrumb_title">
+                            <h2 class="text-white">Sepetim</h2>
+                        </div>
+                        <ul
+                            class="list-unstyled breadcrumb_item d-flex justify-content-center align-items-center text-white">
+                            <li><a href="/"><i class="fas fa-home active"></i>Anasayfa</a></li>
+                            <li><i class="fas fa-chevron-right"></i>Sepetim</li>
+                            
+                        </ul>
+                    </div>
+                </div>
+            </section>
+            <!-- Breadcrumb section end -->
+
+            <!-- cart_section - start -->
+            <section class="cart_section sec_space_large" data-aos="fade-up"
+            data-aos-duration="2000">
+                <div class="container">
+                    <div class="cart_table table-responsive position-relative">
+                        <table class="table align-middle">
+                            <thead class="text-uppercase">
+                                <tr>
+                                    <th>görsel</th>
+                                    <th>ürün adı</th>
+                                    <th>Fiyat</th>
+                                    <th>Adet</th>
+                                    <th>Toplam</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Model.IsEmpty)
+                                {
+                                    <tr>
+                                        <td colspan="5" class="text-center py-5">
+                                            <h4 class="mb-3">Sepetiniz boş</h4>
+                                            <a asp-controller="Shop" asp-action="Index"
+                                               class="btn custom_btn rounded-pill px-5 py-3 text-white">Alışverişe Başla</a>
+                                        </td>
+                                    </tr>
+                                }
+                                @foreach (var line in Model.Lines)
+                                {
+                                    <tr data-item-id="@line.CartItemId">
+                                        <td>
+                                            <div class="cart_product position-relative">
+                                                <div class="item_image">
+                                                    <img src="~/assets/images/product/@line.ImageUrl" alt="@line.ProductName">
+                                                </div>
+                                                <button type="button" class="remove_btn position-absolute cart_remove_btn"
+                                                        data-item-id="@line.CartItemId" title="Sepetten çıkar">
+                                                    <i class="fas fa-times"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="item_content">
+                                                <a asp-controller="Product" asp-action="Detail" asp-route-id="@line.ProductId">
+                                                    <h4 class="item_title">@line.ProductName</h4>
+                                                </a>
+                                                <span class="item_type">@line.CategoryName</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="price_text">@line.UnitPrice.ToString("N2") ₺</span>
+                                        </td>
+                                        <td>
+                                            <div class="quantity_input">
+                                                <span class="input_number_decrement">–</span>
+                                                <input class="input_number cart_qty_input" type="number"
+                                                       value="@line.Quantity" min="1"
+                                                       max="@Math.Min(line.Stock, line.MaxOrderQuantity)"
+                                                       data-item-id="@line.CartItemId">
+                                                <span class="input_number_increment">+</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="total_price">@line.LineTotal.ToString("N2") ₺</span>
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    @if (!Model.IsEmpty)
+                    {
+                    <div class="coupon_wrap d-flex justify-content-between">
+                        <div class="coupon_form d-flex align-items-center">
+                            <div class="form_item mb-0 me-5">
+                                <input type="text" id="couponInput" class="coupon rounded-pill"
+                                       placeholder="Kupon Kodu" value="@Model.CouponCode">
+                            </div>
+                            @if (string.IsNullOrEmpty(Model.CouponCode))
+                            {
+                                <button type="button" id="applyCouponBtn"
+                                        class="btn btn_coupon custom_btn text-white rounded-pill py-2 py-sm-3 px-3 px-sm-5 text-uppercase">
+                                    Kuponu Uygula
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="button" id="removeCouponBtn"
+                                        class="btn btn_coupon custom_btn text-white rounded-pill py-2 py-sm-3 px-3 px-sm-5 text-uppercase">
+                                    Kuponu Kaldır
+                                </button>
+                            }
+                        </div>
+                        <button type="button"
+                            class="btn coupon_update_btn text-white rounded-pill py-2 py-sm-3 px-3 px-sm-5 text-uppercase cart_clear_btn">Sepeti Temizle</button>
+                    </div>
+                    }
+
+                    @if (!Model.IsEmpty)
+                    {
+                    <div class="row justify-content-lg-end">
+                        <div class="col col-lg-4 mt-5">
+                            <div class="cart_pricing_table text-uppercase">
+                                <h3 class="table_title text-center">Sepet Toplamı</h3>
+                                <ul class="ul_li_block clearfix">
+                                    <li><span>Ara Toplam</span> <span>@Model.SubTotal.ToString("N2") ₺</span></li>
+                                    @if (Model.DiscountAmount > 0)
+                                    {
+                                        <li class="text-success">
+                                            <span>@Model.DiscountStrategyName</span>
+                                            <span>-@Model.DiscountAmount.ToString("N2") ₺</span>
+                                        </li>
+                                    }
+                                    <li>
+                                        <span>@Model.ShippingStrategyName</span>
+                                        <span>@(Model.ShippingCost == 0 ? "Ücretsiz" : Model.ShippingCost.ToString("N2") + " ₺")</span>
+                                    </li>
+                                    <li><span>Toplam</span> <span>@Model.GrandTotal.ToString("N2") ₺</span></li>
+                                </ul>
+                                @if (Model.AmountToFreeShipping > 0)
+                                {
+                                    <p class="text-center small text-muted text-none px-3">
+                                        @Model.AmountToFreeShipping.ToString("N2") ₺ daha ekleyin, kargo bedava olsun.
+                                    </p>
+                                }
+                                <div class="btn_wrap pt-0 text-center">
+                                    <a asp-controller="Order" asp-action="Checkout" class="btn text-uppercase text-white rounded-pill">Siparişi Tamamla</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    }
+                </div>
+            </section>
+            <!-- cart_section - end -->
+
+@section Scripts {
+    <script>
+        $(function () {
+
+            $(document).on("change", ".cart_qty_input", function () {
+                var $input = $(this);
+                organicCart.post("/Cart/UpdateQuantity", {
+                    cartItemId: $input.data("item-id"),
+                    quantity: parseInt($input.val(), 10)
+                });
+            });
+
+            $(document).on("click", ".quantity_input .input_number_decrement, .quantity_input .input_number_increment",
+                function () {
+                    var $input = $(this).closest(".quantity_input").find("input.cart_qty_input");
+                    if ($input.length) {
+                        setTimeout(function () { $input.trigger("change"); }, 50);
+                    }
+                });
+
+            $(document).on("click", "#applyCouponBtn", function () {
+                organicCart.post("/Cart/ApplyCoupon", { code: $("#couponInput").val() });
+            });
+
+            $(document).on("click", "#removeCouponBtn", function () {
+                organicCart.post("/Cart/RemoveCoupon", {});
+            });
+
+
+        });
+    </script>
+}
